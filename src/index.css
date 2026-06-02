@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #0a0a10;
+  color: #e4e6f0;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-feature-settings: 'tnum', 'lnum';
+}
+
+.timeline-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
+}
+
+.timeline-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.timeline-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.timeline-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoom-in-95 {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-in-from-right {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-in {
+  animation-duration: 0.15s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in { animation-name: fade-in; }
+.zoom-in-95 { animation-name: zoom-in-95; }
+
+.slide-in-from-right-full {
+  animation-name: slide-in-from-right;
+  animation-duration: 0.3s;
+}
+
+@keyframes save-glow {
+  0% { box-shadow: 0 0 4px rgba(34, 197, 94, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.8), 0 0 40px rgba(34, 197, 94, 0.4); }
+  100% { box-shadow: 0 0 4px rgba(34, 197, 94, 0.3); }
+}
+
+.tl-save-glow {
+  animation: save-glow 0.8s ease-in-out 3;
+}
+
+.tl-view-flash {
+  outline: 3px solid rgba(124, 131, 255, 0.6);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+[data-theme="light"] .tl-view-flash {
+  outline-color: rgba(102, 204, 255, 0.7);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+input[type="date"]:hover::-webkit-calendar-picker-indicator,
+input[type="time"]:hover::-webkit-calendar-picker-indicator {
+  opacity: 0.8;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #a78bfa;
+  border: none;
+  cursor: pointer;
+}
+
+/* ============================================================
+   LIGHT THEME - 覆盖所有组件
+   ============================================================ */
+
+/* --- 根容器 / body --- */
+[data-theme="light"] body {
+  background: #f0f2f5 !important;
+  color: #1a1a2e !important;
+}
+
+[data-theme="light"] .tl-root {
+  background: #f0f2f5 !important;
+  color: #1a1a2e !important;
+}
+
+/* --- 时间线视图区域 --- */
+[data-theme="light"] .tl-view-right {
+  background: #f0f2f5 !important;
+}
+[data-theme="light"] .tl-view-scroll {
+  background: #ffffff !important;
+}
+
+/* --- 工具栏 --- */
+[data-theme="light"] .tl-toolbar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-logo-text { color: #334155 !important; }
+[data-theme="light"] .tl-logo-icon { color: #66ccff !important; }
+[data-theme="light"] .tl-divider { background: rgba(0, 0, 0, 0.06) !important; }
+[data-theme="light"] .tl-scale-group {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-scale-btn {
+  color: #64748b !important;
+}
+[data-theme="light"] .tl-scale-btn:hover {
+  color: #334155 !important;
+}
+[data-theme="light"] .tl-scale-btn-active {
+  background: rgba(102, 204, 255, 0.18) !important;
+  color: #3399cc !important;
+}
+[data-theme="light"] .tl-slider { background: rgba(0, 0, 0, 0.06) !important; }
+[data-theme="light"] .tl-btn {
+  color: #475569 !important;
+  background: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-btn:hover {
+  color: #1e293b !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* --- 轨道面板 --- */
+[data-theme="light"] .tl-track-panel {
+  background: #f8f9fb !important;
+  border-right-color: rgba(0, 0, 0, 0.08) !important;
+}
+[data-theme="light"] .tl-track-header {
+  background: #f0f2f5 !important;
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+[data-theme="light"] .tl-track-header-text { color: #475569 !important; }
+[data-theme="light"] .tl-track-row { border-bottom-color: rgba(0, 0, 0, 0.04) !important; }
+[data-theme="light"] .tl-track-label:hover { color: #334155 !important; }
+[data-theme="light"] .tl-track-label {
+  color: #334155 !important;
+}
+[data-theme="light"] .tl-track-label input,
+[data-theme="light"] .tl-track-row input {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #334155 !important;
+}
+[data-theme="light"] .tl-track-dot-empty { border-color: rgba(0, 0, 0, 0.12) !important; }
+[data-theme="light"] .tl-track-footer { border-top-color: rgba(0, 0, 0, 0.08) !important; }
+[data-theme="light"] .tl-track-btn {
+  color: #475569 !important;
+  background: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-track-btn:hover {
+  color: #1e293b !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* --- 网格 --- */
+[data-theme="light"] .tl-grid-vline { background: rgba(0, 0, 0, 0.06) !important; }
+[data-theme="light"] .tl-grid-hline { background: rgba(0, 0, 0, 0.04) !important; }
+
+/* --- 事项卡片 --- */
+[data-theme="light"] .tl-item-card .tl-item-bg {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+[data-theme="light"] .tl-item-card .text-white\/90, [data-theme="light"] .tl-item-card .text-white\/80 {
+  color: #334155 !important;
+}
+
+/* --- 年份行 --- */
+[data-theme="light"] .tl-view-year {
+  background: #f0f2f5 !important;
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-year-row { border-color: rgba(0, 0, 0, 0.06) !important; }
+[data-theme="light"] .tl-year-segment { border-color: rgba(0, 0, 0, 0.08) !important; }
+[data-theme="light"] .tl-year-label { color: #64748b !important; }
+
+/* --- 月日 / 时刻行 --- */
+[data-theme="light"] .tl-md-row { border-color: rgba(0, 0, 0, 0.04) !important; }
+[data-theme="light"] .tl-md-label { color: #64748b !important; }
+[data-theme="light"] .tl-md-tick { background: rgba(0, 0, 0, 0.04) !important; }
+[data-theme="light"] .tl-time-label { color: #475569 !important; }
+[data-theme="light"] .tl-time-tick { background: rgba(0, 0, 0, 0.1) !important; }
+
+/* --- 右键菜单 --- */
+[data-theme="light"] .tl-ctx-menu {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12) !important;
+}
+[data-theme="light"] .tl-ctx-divider { border-top-color: rgba(0, 0, 0, 0.06) !important; }
+[data-theme="light"] .tl-ctx-item {
+  color: #334155 !important;
+}
+[data-theme="light"] .tl-ctx-item:hover {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+[data-theme="light"] .tl-ctx-item .text-gray-400 { color: #64748b !important; }
+[data-theme="light"] .tl-ctx-item .text-gray-300 { color: #475569 !important; }
+[data-theme="light"] .tl-ctx-colors .text-gray-500 { color: #64748b !important; }
+[data-theme="light"] .tl-ctx-delete { color: #ef4444 !important; }
+[data-theme="light"] .tl-ctx-delete:hover { background: rgba(239, 68, 68, 0.06) !important; }
+
+/* --- 通知卡片 --- */
+[data-theme="light"] .tl-notif-card {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12) !important;
+}
+[data-theme="light"] .tl-notif-card .text-white\/90,
+[data-theme="light"] .tl-notif-card .text-white\/80,
+[data-theme="light"] .tl-notif-card .text-white {
+  color: #334155 !important;
+}
+[data-theme="light"] .tl-notif-card .text-gray-500 { color: #475569 !important; }
+[data-theme="light"] .tl-notif-card .text-gray-400 { color: #475569 !important; }
+[data-theme="light"] .tl-notif-card .text-gray-300,
+[data-theme="light"] .tl-notif-card .hover\:text-gray-300:hover { color: #334155 !important; }
+[data-theme="light"] .tl-notif-card .bg-white\/\[0\.08\] {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-notif-card .bg-white\/\[0\.04\] {
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+[data-theme="light"] .tl-notif-card .hover\:bg-white\/\[0\.12\]:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+[data-theme="light"] .tl-notif-card .hover\:bg-white\/\[0\.06\]:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-notif-card .shadow-black\/50 {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* --- 对话框通用 --- */
+[data-theme="light"] .tl-dialog-overlay { background: rgba(0, 0, 0, 0.35) !important; }
+[data-theme="light"] .tl-dialog-card {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 对话框 title / text */
+[data-theme="light"] .tl-dialog-card .text-white\/90,
+[data-theme="light"] .tl-dialog-card .text-white\/80 {
+  color: #1e293b !important;
+}
+[data-theme="light"] .tl-dialog-card .text-gray-500 { color: #64748b !important; }
+[data-theme="light"] .tl-dialog-card .text-gray-400 { color: #64748b !important; }
+[data-theme="light"] .tl-dialog-card .text-gray-300,
+[data-theme="light"] .tl-dialog-card .hover\:text-gray-300:hover { color: #475569 !important; }
+[data-theme="light"] .tl-dialog-card .hover\:text-white:hover,
+[data-theme="light"] .tl-dialog-card .text-white { color: #1e293b !important; }
+
+/* 对话框边框 */
+[data-theme="light"] .tl-dialog-card .border-white\/\[0\.08\] {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+[data-theme="light"] .tl-dialog-card .border-white\/\[0\.06\] {
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-dialog-card .border-white\/\[0\.05\] {
+  border-color: rgba(0, 0, 0, 0.05) !important;
+}
+[data-theme="light"] .tl-dialog-card .border-white\/\[0\.1\] {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 对话框输入框 */
+[data-theme="light"] .tl-dialog-card .bg-white\/\[0\.04\] {
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+[data-theme="light"] .tl-dialog-card .bg-white\/\[0\.02\] {
+  background: rgba(0, 0, 0, 0.015) !important;
+}
+[data-theme="light"] .tl-dialog-card .bg-white\/\[0\.08\] {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 对话框按钮 */
+[data-theme="light"] .tl-dialog-card .hover\:bg-white\/\[0\.08\]:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-dialog-card .placeholder\:text-gray-600::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* 对话框 focus ring */
+[data-theme="light"] .tl-dialog-card .focus\:border-violet-400\/50:focus {
+  border-color: rgba(102, 204, 255, 0.5) !important;
+}
+
+/* 删除确认框中的 text-white/80 */
+[data-theme="light"] .tl-dialog-card .text-white\/80 { color: #334155 !important; }
+
+/* --- 空状态 --- */
+[data-theme="light"] .tl-empty-state {
+  background: #f0f2f5 !important;
+}
+[data-theme="light"] .tl-empty-icon {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .tl-empty-icon-icon { color: #66ccff !important; }
+[data-theme="light"] .tl-empty-title { color: #334155 !important; }
+[data-theme="light"] .tl-empty-desc { color: #64748b !important; }
+
+/* --- 滚动条 --- */
+[data-theme="light"] .timeline-scroll {
+  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+}
+[data-theme="light"] .timeline-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+}
+[data-theme="light"] .timeline-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* --- date/time picker --- */
+[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="light"] input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.3);
+}
